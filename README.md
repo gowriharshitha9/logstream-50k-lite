@@ -3,13 +3,13 @@
 A high-performance browser log inspector built using **pure Vanilla HTML5, CSS3, and ES6+ JavaScript** with zero external frameworks or virtualization libraries. LogStream 50K renders **50,000 initial server logs** plus **25 live streaming logs per second** smoothly while strictly capping active `.log-row` DOM elements at **60 nodes maximum** (`document.querySelectorAll('.log-row').length <= 60`).
 
 - **Repository:** https://github.com/gowriharshitha9/logstream-50k-lite
-- **Live Demo:** [PASTE_YOUR_VERCEL_LINK_HERE]
+- **Live Demo:** [https://logstream-50k-lite-seven.vercel.app]
 
 ---
 
 ## Preview & Demo
 
-- **Screen Recording:** [Watch Demo Video](PASTE_YOUR_GOOGLE_DRIVE_LINK_HERE)
+- **Screen Recording:** [Watch Demo Video](https://drive.google.com/file/d/1d0-N-tx5oTvZIEsGshrAgfKjmhK5CAKC/view?usp=sharing)
 
 ---
 
