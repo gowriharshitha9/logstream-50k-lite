@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogStream 50K (Lite) — Zero-Jank Virtualized Terminal</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="generator.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="terminal-app">
+    <!-- Top Telemetry & Live Sparkline Header -->
+    <header class="top-bar">
+      <div class="brand-cluster">
+        <span class="tech-pill">VIRTUALIZED DOM POOL · 60-NODE HARD CAP</span>
+        <h1>LogStream 50K <span class="lite-tag">Lite</span></h1>
+      </div>
+
+      <!-- Live Telemetry Counters -->
+      <div class="telemetry-strip" aria-label="Live stream metrics">
+        <div class="stat-box">
+          <span class="stat-label">TOTAL LOGS</span>
+          <strong id="totalLogsCount" class="stat-value">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">FILTERED</span>
+          <strong id="filteredLogsCount" class="stat-value">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">ACTIVE DOM NODES</span>
+          <strong id="domNodesCount" class="stat-value accent-mint">0 / 60</strong>
+        </div>
+        <div class="sparkline-box" title="Live error & warning rate (last 30s)">
+          <span class="stat-label">ERR / WARN PULSE</span>
+          <canvas id="errorSparkline" width="130" height="28" aria-label="Live error rate sparkline"></canvas>
+        </div>
+      </div>
+
+      <!-- Stream Play / Pause Control -->
+      <div class="stream-controls">
+        <button type="button" id="toggleStreamBtn" class="btn btn-primary" aria-pressed="false">
+          Pause Stream (25/s)
+        </button>
+      </div>
+    </header>
+
+    <!-- Filter & Search Control Bar -->
+    <section class="filter-bar" aria-label="Log severity filters and keyword search">
+      <!-- Severity Level Filter Pills -->
+      <div class="level-group" role="group" aria-label="Filter by severity level">
+        <button type="button" class="level-btn active" data-level="ALL">ALL</button>
+        <button type="button" class="level-btn level-info" data-level="INFO">INFO</button>
+        <button type="button" class="level-btn level-warn" data-level="WARN">WARN</button>
+        <button type="button" class="level-btn level-error" data-level="ERROR">ERROR</button>
+        <button type="button" class="level-btn level-debug" data-level="DEBUG">DEBUG</button>
+      </div>
+
+      <!-- Keyword / Regex Search & Jump-to-Match Navigation -->
+      <div class="search-cluster">
+        <div class="search-input-wrap" id="searchInputWrap">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search logs (e.g., timeout, auth, 503)..."
+            aria-label="Search logs"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button
+            type="button"
+            id="regexToggleBtn"
+            class="regex-btn"
+            title="Toggle Regular Expression mode"
+            aria-pressed="false"
+          >
+            .*
+          </button>
+          <button
+            type="button"
+            id="clearSearchBtn"
+            class="clear-btn hidden"
+            title="Clear search query"
+            aria-label="Clear search"
+          >
+            ×
+          </button>
+        </div>
+
+        <span id="matchCounter" class="match-counter" aria-live="polite">0 matches</span>
+
+        <div class="match-nav-group">
+          <button type="button" id="prevMatchBtn" class="btn btn-secondary" title="Previous Match (Shift+Enter)" disabled>
+            Prev Match
+          </button>
+          <button type="button" id="nextMatchBtn" class="btn btn-secondary" title="Next Match (Enter)" disabled>
+            Next Match
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Virtualized Scroll Viewport -->
+    <section class="viewport-shell" aria-label="Virtualized log output">
+      <!-- Column Header -->
+      <div class="log-columns-header" aria-hidden="true">
+        <span class="col-id">#SEQ</span>
+        <span class="col-time">TIMESTAMP</span>
+        <span class="col-level">LEVEL</span>
+        <span class="col-service">SERVICE</span>
+        <span class="col-msg">MESSAGE</span>
+      </div>
+
+      <!-- Scrollable Viewport Container -->
+      <div id="logViewport" class="log-viewport" tabindex="0" role="log" aria-live="off">
+        <!-- Full virtual scroll height spacer -->
+        <div id="scrollSpacer" class="scroll-spacer">
+          <!-- Fixed 60-node DOM pool rendered inside viewport -->
+          <div id="visibleWindow" class="visible-window"></div>
+        </div>
+      </div>
+
+      <!-- Sticky Auto-Scroll Resume Button -->
+      <button type="button" id="jumpLatestBtn" class="jump-latest-btn hidden">
+        ↓ Jump to Latest Logs
+      </button>
+    </section>
+  </main>
+</body>
+</html>
